@@ -4,10 +4,10 @@
 const VISIT_INFO = {
   slots: {
     en: [
-      { label: "Every Saturday, 16 January – 20 March 2027", time: "12:00 – 17:00" }
+      { hours: "Every Saturday, 12:00 – 17:00", period: "16 January – 20 March 2027" }
     ],
     no: [
-      { label: "Hver lørdag, 16. januar – 20. mars 2027", time: "12:00 – 17:00" }
+      { hours: "Hver lørdag kl. 12:00 – 17:00", period: "16. januar – 20. mars 2027" }
     ]
   }
 };
@@ -35,7 +35,13 @@ const PROGRAMME_2027 = [
         no: "Utstillingen åpnes av forfatter og kritiker Lars Elton, i påfølgende kunstnersamtale med Patrick Huse."
       }
     },
-    visitHours: true
+    visitHours: true,
+    works: [
+      { src: "./media/silent-language-1-landscape-flow.jpg", width: 1210, height: 1080, title: "Landscape Flow" },
+      { src: "./media/silent-language-2-ideal-destination.jpg", width: 1027, height: 1080, title: "Ideal Destination" },
+      { src: "./media/silent-language-3-darkscape-night-grows.jpg", width: 666, height: 1080, title: "DarkScape; Night grows" },
+      { src: "./media/silent-language-4-lichen-series.jpg", width: 1400, height: 829, title: "Lichen series" }
+    ]
   }
 ];
 
@@ -46,6 +52,13 @@ const PROGRAMME_2026 = [
     dates: {
       en: "30 May – 5 July",
       no: "30. mai – 5. juli"
+    },
+    feature: {
+      image: { src: "./media/valtyrson-kjellerbilde.jpg", width: 1608, height: 1421, title: "Kjellerbilde", size: "21,5 × 24,5 cm" },
+      text: {
+        en: "The opening exhibition at CRAFT presented Erling Valtyrson's intricate mezzotints — a printmaking technique known for its deep tonal range and meticulous, hand-burnished surfaces. The works invite quiet, sustained looking; still lifes and interiors composed from objects that hover between the everyday and the symbolic.",
+        no: "Åpningsutstillingen på CRAFT presenterte Erling Valtyrsons forfinede mezzotinter — en grafisk teknikk kjent for sitt dype tonale register og sine omhyggelig håndarbeidede flater. Verkene innbyr til langsom og vedvarende betraktning; stilleben og interiører satt sammen av gjenstander som beveger seg mellom det dagligdagse og det symbolske."
+      }
     }
   },
   {
@@ -104,24 +117,19 @@ const TRANSLATIONS = {
     "hero.title": "CRAFT<span class=\"hero-semicolon\">;</span> Gallery for Contemporary Art",
     "hero.subtitle": "Vinstra, Norway · Established 2026",
 
-    "current.label": "Upcoming Exhibition",
-    "current.title": "MEZZOTINT<span class=\"hero-semicolon\">;</span> refleksjoner",
-    "current.artist": "Erling Valtyrson",
-    "current.dates": "30 May – 5 July 2026",
-    "current.caption": "Erling Valtyrson · <em>Kjellerbilde</em> · Mezzotint · 21,5 × 24,5 cm",
-    "current.body": "The opening exhibition at CRAFT presents Erling Valtyrson's intricate mezzotints — a printmaking technique known for its deep tonal range and meticulous, hand-burnished surfaces. The works invite quiet, sustained looking; still lifes and interiors composed from objects that hover between the everyday and the symbolic.",
-
     "programme.label": "Annual Programme",
     "programme.countOne": "exhibition",
     "programme.countMany": "exhibitions",
 
     "visit.label": "Visit us",
     "visit.name": "CRAFT; Gallery for Contemporary Art",
-    "visit.hoursTitle": "General opening hours",
-    "visit.note": "Otherwise by appointment.",
+    "visit.hoursTitle": "Opening hours",
+    "visit.openLabel": "Open",
+    "visit.addressLabel": "Address",
+    "visit.contactLabel": "Contact",
+    "visit.note": "Otherwise by appointment",
     "visit.hoursLink": "Opening hours",
-    "visit.addressLine1": "Baksidevegen 13",
-    "visit.addressLine2": "2640 Vinstra, Norway",
+    "visit.address": "Baksidevegen 13, 2640 Vinstra, Norway",
 
     "footer.contact": "Contact",
     "footer.email": "E-mail",
@@ -166,24 +174,19 @@ const TRANSLATIONS = {
     "hero.title": "CRAFT<span class=\"hero-semicolon\">;</span> Galleri for samtidskunst",
     "hero.subtitle": "Vinstra, Norge · Etablert 2026",
 
-    "current.label": "Kommende utstilling",
-    "current.title": "MEZZOTINT<span class=\"hero-semicolon\">;</span> refleksjoner",
-    "current.artist": "Erling Valtyrson",
-    "current.dates": "30. mai – 5. juli 2026",
-    "current.caption": "Erling Valtyrson · <em>Kjellerbilde</em> · Mezzotint · 21,5 × 24,5 cm",
-    "current.body": "Åpningsutstillingen på CRAFT presenterer Erling Valtyrsons forfinede mezzotinter — en grafisk teknikk kjent for sitt dype tonale register og sine omhyggelig håndarbeidede flater. Verkene innbyr til langsom og vedvarende betraktning; stilleben og interiører satt sammen av gjenstander som beveger seg mellom det dagligdagse og det symbolske.",
-
     "programme.label": "Årsprogram",
     "programme.countOne": "utstilling",
     "programme.countMany": "utstillinger",
 
     "visit.label": "Besøk oss",
     "visit.name": "CRAFT; galleri for samtidskunst",
-    "visit.hoursTitle": "Generelle åpningstider",
-    "visit.note": "Ellers etter avtale.",
+    "visit.hoursTitle": "Åpningstider",
+    "visit.openLabel": "Åpent",
+    "visit.addressLabel": "Adresse",
+    "visit.contactLabel": "Kontakt",
+    "visit.note": "Ellers etter avtale",
     "visit.hoursLink": "Se åpningstider",
-    "visit.addressLine1": "Baksidevegen 13",
-    "visit.addressLine2": "2640 Vinstra, Norge",
+    "visit.address": "Baksidevegen 13, 2640 Vinstra, Norge",
 
     "footer.contact": "Kontakt",
     "footer.email": "E-post",
@@ -282,7 +285,27 @@ function renderProgrammes(lang) {
   });
 }
 
+function renderWork(work, artist) {
+  const size = work.size ? `, ${work.size}` : "";
+  return `
+    <figure class="exh-work" style="--ratio: ${(work.width / work.height).toFixed(3)}">
+      <img src="${work.src}" width="${work.width}" height="${work.height}" alt="${artist} — ${work.title}" loading="lazy" />
+      <figcaption>${work.title}${size}</figcaption>
+    </figure>`;
+}
+
+/* To verk per rad, i lik høyde og uten beskjæring */
+function renderWorks(works, artist) {
+  let rows = "";
+  for (let i = 0; i < works.length; i += 2) {
+    const pair = works.slice(i, i + 2).map((w) => renderWork(w, artist)).join("");
+    rows += `<div class="exh-works-row">${pair}</div>`;
+  }
+  return `<div class="exh-works">${rows}</div>`;
+}
+
 function renderExhibitionRow(exh, lang) {
+  const artist = exh.artists ? exh.artists[0].name : "";
   let main = `<h3 class="exh-row-title">${exh.title}</h3>`;
 
   (exh.artists || []).forEach((a) => {
@@ -312,6 +335,18 @@ function renderExhibitionRow(exh, lang) {
     main += `<a class="exh-row-visit-link" href="${hoursHref}">${dict["visit.hoursLink"]} →</a>`;
   }
 
+  if (exh.works) {
+    main += renderWorks(exh.works, artist);
+  }
+
+  if (exh.feature) {
+    main += `
+      <div class="exh-feature">
+        ${renderWork(exh.feature.image, artist)}
+        <p>${exh.feature.text[lang]}</p>
+      </div>`;
+  }
+
   return `
     <article class="exh-row">
       <div class="exh-row-dates">${exh.dates[lang]}</div>
@@ -327,7 +362,7 @@ function renderVisitSection(lang) {
   slotsEl.innerHTML = slots
     .map(
       (slot) =>
-        `<div class="visit-hours-row"><span>${slot.label}</span><span>${slot.time}</span></div>`
+        `<p class="visit-hours-main">${slot.hours}</p><p>${slot.period}</p>`
     )
     .join("");
 }

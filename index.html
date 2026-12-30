@@ -76,33 +76,6 @@
         </div>
       </section>
 
-      <!-- CURRENT / UPCOMING EXHIBITION -->
-      <section class="container current-exhibition">
-        <div class="current-grid">
-          <div class="current-image">
-            <img src="./media/valtyrson-kjellerbilde.jpg" alt="Erling Valtyrson — Kjellerbilde, mezzotint" />
-            <div class="current-caption" data-i18n="current.caption">
-              Erling Valtyrson · <em>Kjellerbilde</em> · Mezzotint · 21,5 × 24,5 cm
-            </div>
-          </div>
-          <div class="current-text">
-            <h2 class="current-title" data-i18n="current.title">
-              MEZZOTINT<span class="hero-semicolon">;</span> refleksjoner
-            </h2>
-            <div class="current-artist" data-i18n="current.artist">Erling Valtyrson</div>
-            <div class="current-dates" data-i18n="current.dates">
-              30 May – 5 July 2026
-            </div>
-            <p class="current-body" data-i18n="current.body">
-              The opening exhibition at CRAFT presents Erling Valtyrson's intricate mezzotints —
-              a printmaking technique known for its deep tonal range and meticulous, hand-burnished
-              surfaces. The works invite quiet, sustained looking; still lifes and interiors composed
-              from objects that hover between the everyday and the symbolic.
-            </p>
-          </div>
-        </div>
-      </section>
-
       <!-- ANNUAL PROGRAMME -->
       <section class="container programme">
         <h2 class="programme-head">
@@ -126,26 +99,35 @@
         </details>
       </section>
 
+      <!-- VISIT / OPENING HOURS -->
       <section class="container visit" id="visit">
-        <div class="section-label" data-i18n="visit.label">Visit us</div>
-        <div class="visit-grid">
-          <div class="visit-info">
-            <h2 class="visit-name" data-i18n="visit.name">CRAFT; Gallery for Contemporary Art</h2>
-            <p class="visit-address">
-              <span data-i18n="visit.addressLine1">Baksidevegen 13</span><br />
-              <span data-i18n="visit.addressLine2">2640 Vinstra, Norway</span>
-            </p>
-            <p class="visit-contact">
-              <a href="tel:+4791190405">+47 911 90 405</a><br />
-              <a href="mailto:art.landscape.planning@gmail.com">art.landscape.planning@gmail.com</a>
-            </p>
+        <h2 class="programme-head">
+          <span class="programme-head-label" data-i18n="visit.label">Visit us</span>
+          <span class="programme-head-year" data-i18n="visit.hoursTitle">Opening hours</span>
+        </h2>
+        <dl class="visit-list">
+          <div class="visit-row">
+            <dt data-i18n="visit.openLabel">Open</dt>
+            <dd>
+              <div id="visit-hours-slots"></div>
+              <p data-i18n="visit.note">Otherwise by appointment</p>
+            </dd>
           </div>
-          <div class="visit-hours">
-            <h3 class="visit-hours-heading" data-i18n="visit.hoursTitle">General opening hours</h3>
-            <div class="visit-hours-slots" id="visit-hours-slots"></div>
-            <p class="visit-hours-note" data-i18n="visit.note">Otherwise by appointment.</p>
+          <div class="visit-row">
+            <dt data-i18n="visit.addressLabel">Address</dt>
+            <dd>
+              <p data-i18n="visit.name">CRAFT; Gallery for Contemporary Art</p>
+              <p data-i18n="visit.address">Baksidevegen 13, 2640 Vinstra, Norway</p>
+            </dd>
           </div>
-        </div>
+          <div class="visit-row">
+            <dt data-i18n="visit.contactLabel">Contact</dt>
+            <dd>
+              <p><a href="tel:+4791190405">+47 911 90 405</a></p>
+              <p><a href="mailto:art.landscape.planning@gmail.com">art.landscape.planning@gmail.com</a></p>
+            </dd>
+          </div>
+        </dl>
       </section>
     </main>
 
