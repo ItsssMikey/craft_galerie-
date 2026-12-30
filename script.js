@@ -97,8 +97,7 @@ const TRANSLATIONS = {
     "nav.visuals": "Visuals",
     "nav.about": "About",
     "nav.team": "Team",
-    "nav.visit": "Visit",
-    "nav.contact": "Contact",
+    "nav.visit": "Visit & Contact",
 
     "hero.title": "<span class=\"hero-name\">CRAFT</span><span class=\"hero-semicolon\">;</span> Gallery for Contemporary Art",
     "hero.subtitle": "Established 2026",
@@ -110,7 +109,11 @@ const TRANSLATIONS = {
     "visit.hoursTitle": "General opening hours",
     "visit.hours": "Every Saturday 12:00 – 17:00",
     "visit.period": "16 January – 20 March 2027",
-    "visit.note": "Otherwise <a href=\"#contact\">by appointment</a>",
+    "visit.note": "Otherwise by appointment",
+    "visit.noteLink": "Otherwise <a href=\"visit.html\">by appointment</a>",
+    "visit.name": "CRAFT; Gallery for Contemporary Art",
+    "visit.addressLabel": "Address",
+    "visit.contactLabel": "Contact",
     "visit.map": "Show on map",
     "visit.hoursLink": "See general opening hours",
 
@@ -129,7 +132,8 @@ const TRANSLATIONS = {
 
     /* Subpages */
     "page.program.title": "Program",
-    "page.program.intro": "Three to five exhibitions per year, accompanied by lectures, performances, screenings, book presentations and artist conversations.",
+
+    "page.visit.title": "Visit & Contact",
 
     "page.about.title": "About",
     "page.about.body": "<p>CRAFT; Gallery for Contemporary Art was established in spring 2026 in the small inland town of Vinstra, Norway, located 100 km north of Lillehammer. It is the first professionally run, full-time gallery in the municipality.</p><p>After 55 years as a working visual artist, Patrick Huse founded PHT; Studio Gallery from 2021 to 2025, in connection with the Patrick Huse Studio and Skåbu Artist Residence. PHT; Studio Gallery developed further and was rebuilt in 2026 to become CRAFT; Gallery for Contemporary Art.</p><p>The gallery was established as part of, and in collaboration with, SAR; Skåbu Artist Residence. Together with the residency, the gallery presents an annual group exhibition featuring the artists in residence during the exhibition year.</p>",
@@ -143,8 +147,7 @@ const TRANSLATIONS = {
     "page.team.coop.bio": "Nina Standerholen contributes to the gallery's daily operations and supports the technical realisation of exhibitions.",
 
     "page.visuals.title": "Visuals",
-    "visuals.gallery": "The gallery",
-    "page.visuals.intro": "Documentation, installation views and selected works from current and past exhibitions."
+    "visuals.gallery": "The gallery"
   },
 
   no: {
@@ -153,8 +156,7 @@ const TRANSLATIONS = {
     "nav.visuals": "Bilder",
     "nav.about": "Om",
     "nav.team": "Medarbeidere",
-    "nav.visit": "Besøk",
-    "nav.contact": "Kontakt",
+    "nav.visit": "Besøk og kontakt",
 
     "hero.title": "<span class=\"hero-name\">CRAFT</span><span class=\"hero-semicolon\">;</span> Galleri for samtidskunst",
     "hero.subtitle": "Etablert 2026",
@@ -166,7 +168,11 @@ const TRANSLATIONS = {
     "visit.hoursTitle": "Generelle åpningstider",
     "visit.hours": "Hver lørdag 12:00 – 17:00",
     "visit.period": "16. januar – 20. mars 2027",
-    "visit.note": "Ellers <a href=\"#contact\">etter avtale</a>",
+    "visit.note": "Ellers etter avtale",
+    "visit.noteLink": "Ellers <a href=\"visit.html\">etter avtale</a>",
+    "visit.name": "CRAFT; galleri for samtidskunst",
+    "visit.addressLabel": "Adresse",
+    "visit.contactLabel": "Kontakt",
     "visit.map": "Vis i kart",
     "visit.hoursLink": "Se generelle åpningstider",
 
@@ -185,7 +191,8 @@ const TRANSLATIONS = {
 
     /* Subpages */
     "page.program.title": "Program",
-    "page.program.intro": "Tre til fem utstillinger per år, ledsaget av forelesninger, framføringer, visninger, bokpresentasjoner og kunstnersamtaler.",
+
+    "page.visit.title": "Besøk og kontakt",
 
     "page.about.title": "Om",
     "page.about.body": "<p>CRAFT; galleri for samtidskunst ble etablert våren 2026 i den lille innlandsbyen Vinstra i Norge, 100 km nord for Lillehammer. Galleriet er det første profesjonelt fulltids drevne galleriet i kommunen.</p><p>Etter 55 år som yrkesaktiv billedkunstner startet Patrick Huse fra 2021 til 2025 PHT; Studio galleri i tilknytning til Patrick Huses studio og Skåbu Artist Residence. PHT; Studio galleri utviklet seg videre og ble bygget om i 2026 til CRAFT; galleri for samtidskunst.</p><p>Galleriet ble etablert som en del av og i samarbeid med SAR; Skåbu Artist Residence. Residensen vil i samarbeid med galleriet vise en fast årlig gruppeutstilling med kunstnerne som har arbeidsopphold i utstillingsåret.</p>",
@@ -199,8 +206,7 @@ const TRANSLATIONS = {
     "page.team.coop.bio": "Nina Standerholen bidrar i galleriets daglige drift og støtter den tekniske gjennomføringen av utstillinger.",
 
     "page.visuals.title": "Bilder",
-    "visuals.gallery": "Galleriet",
-    "page.visuals.intro": "Dokumentasjon, installasjonsbilder og utvalgte verk fra nåværende og tidligere utstillinger."
+    "visuals.gallery": "Galleriet"
   }
 };
 
@@ -343,8 +349,7 @@ function renderExhibitionRow(exh, lang) {
 
   if (exh.visitHours) {
     const dict = TRANSLATIONS[lang] || TRANSLATIONS.en;
-    const hoursHref = document.getElementById("visit") ? "#visit" : "index.html#visit";
-    main += `<a class="exh-row-visit-link" href="${hoursHref}">${dict["visit.hoursLink"]} →</a>`;
+    main += `<a class="exh-row-visit-link" href="visit.html">${dict["visit.hoursLink"]} →</a>`;
   }
 
   if (exh.works) {
