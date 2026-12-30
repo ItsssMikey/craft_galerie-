@@ -99,7 +99,7 @@ const TRANSLATIONS = {
     "nav.team": "Team",
     "nav.visit": "Visit & Contact",
 
-    "hero.title": "<span class=\"hero-name\">CRAFT</span><span class=\"hero-semicolon\">;</span> Gallery for Contemporary Art",
+    "hero.title": "<span class=\"hero-name\">CRAFT;</span> Gallery for Contemporary Art",
     "hero.subtitle": "Established 2026",
 
     "programme.label": "Annual Programme",
@@ -158,7 +158,7 @@ const TRANSLATIONS = {
     "nav.team": "Medarbeidere",
     "nav.visit": "Besøk og kontakt",
 
-    "hero.title": "<span class=\"hero-name\">CRAFT</span><span class=\"hero-semicolon\">;</span> Galleri for samtidskunst",
+    "hero.title": "<span class=\"hero-name\">CRAFT;</span> Galleri for samtidskunst",
     "hero.subtitle": "Etablert 2026",
 
     "programme.label": "Årsprogram",

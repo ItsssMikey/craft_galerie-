@@ -202,11 +202,6 @@ img { max-width: 100%; height: auto; display: block; }
 
 .hero-name { font-weight: 700; }
 
-.hero-semicolon {
-  color: rgba(255, 255, 255, 0.55);
-  font-weight: 300;
-}
-
 .hero-subtitle {
   margin: 16px 0 0;
   font-family: var(--mono);
