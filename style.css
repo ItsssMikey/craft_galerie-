@@ -177,6 +177,9 @@ img { max-width: 100%; height: auto; display: block; }
   flex: 1;
   min-width: 0;
   container-type: inline-size;
+  /* Mac gjør ellers hvit tekst på svart tykkere enn den er */
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -188,7 +191,7 @@ img { max-width: 100%; height: auto; display: block; }
   margin: 0;
   font-size: 5.3cqi; /* én linje som fyller bredden på det svarte feltet */
   white-space: nowrap;
-  font-weight: 400;
+  font-weight: 300; /* tynn, så bare CRAFT står fram som fet */
   letter-spacing: 0;
   line-height: 1.12;
   color: #fff;
