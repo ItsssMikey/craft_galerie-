@@ -145,6 +145,7 @@ const TRANSLATIONS = {
     "page.team.admin.bio": "Solveig M. Huse leads the gallery's administration and works closely with Patrick Huse on programme planning and partnerships.",
     "page.team.coop.role": "Gallery Cooperative & Technical Assistance",
     "page.team.coop.bio": "Nina Standerholen contributes to the gallery's daily operations and supports the technical realisation of exhibitions.",
+    "page.team.print.role": "Print Design",
 
     "page.visuals.title": "Visuals",
     "visuals.gallery": "The gallery"
@@ -204,6 +205,7 @@ const TRANSLATIONS = {
     "page.team.admin.bio": "Solveig M. Huse leder galleriets administrasjon og arbeider tett med Patrick Huse om programplanlegging og samarbeid.",
     "page.team.coop.role": "Galleridrift og teknisk assistanse",
     "page.team.coop.bio": "Nina Standerholen bidrar i galleriets daglige drift og støtter den tekniske gjennomføringen av utstillinger.",
+    "page.team.print.role": "Design av trykksaker",
 
     "page.visuals.title": "Bilder",
     "visuals.gallery": "Galleriet"
