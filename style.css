@@ -32,7 +32,7 @@ img { max-width: 100%; height: auto; display: block; }
 
 .container {
   max-width: var(--max-width);
-  margin: 1 auto;
+  margin: 0 auto;
   padding: 60px var(--gutter);
 }
 
@@ -176,22 +176,29 @@ img { max-width: 100%; height: auto; display: block; }
 .hero-panel {
   flex: 1;
   min-width: 0;
+  container-type: inline-size;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  gap: 40px;
+  gap: 20px;
   padding: clamp(28px, 3.5vw, 56px);
   scroll-margin-top: 218px; /* høyden på den faste headeren */
 }
 
 .hero-title {
   margin: 0;
-  font-size: clamp(1.6rem, 2.6vw, 2.4rem);
+  font-size: 5.3cqi; /* én linje som fyller bredden på det svarte feltet */
+  white-space: nowrap;
   font-weight: 400;
-  letter-spacing: 0.02em;
-  line-height: 1.2;
+  letter-spacing: 0;
+  line-height: 1.12;
   color: #fff;
 }
+
+/* Norsk tittel er kortere, så den kan være litt større */
+.hero-title:lang(no) { font-size: 6.1cqi; }
+
+.hero-name { font-weight: 700; }
 
 .hero-semicolon {
   color: rgba(255, 255, 255, 0.55);
@@ -199,7 +206,7 @@ img { max-width: 100%; height: auto; display: block; }
 }
 
 .hero-subtitle {
-  margin: 10px 0 0;
+  margin: 16px 0 0;
   font-family: var(--mono);
   font-size: 0.8rem;
   color: rgba(255, 255, 255, 0.75);
@@ -218,7 +225,7 @@ img { max-width: 100%; height: auto; display: block; }
 
 .hero-visit .hero-hours {
   margin-bottom: 4px;
-  font-size: 1.4rem;
+  font-size: clamp(1.1rem, 3.2cqi, 1.4rem);
   line-height: 1.3;
 }
 
@@ -232,7 +239,7 @@ img { max-width: 100%; height: auto; display: block; }
 @media (max-width: 960px) {
   .hero { flex-direction: column; }
   .hero-image { width: 100%; height: auto; }
-  .hero-panel { padding: 32px var(--gutter) 40px; }
+  .hero-panel { gap: 40px; padding: 32px var(--gutter) 40px; }
 }
 
 @media (max-width: 680px) {
@@ -247,6 +254,7 @@ img { max-width: 100%; height: auto; display: block; }
 }
 
 /* Venstre kolonne: når. Høyre kolonne: hva. Overskrift og rader deler samme rutenett. */
+.page-head,
 .programme-head,
 .exh-row {
   display: grid;
@@ -360,6 +368,12 @@ img { max-width: 100%; height: auto; display: block; }
 
 .exh-work { margin: 0; }
 
+/* Et bilde som står alene skal ikke fylle hele bredden */
+.exh-works-row--single .exh-work {
+  flex: none;
+  width: min(100%, 640px);
+}
+
 .exh-work img { width: 100%; }
 
 .exh-work figcaption {
@@ -443,6 +457,7 @@ img { max-width: 100%; height: auto; display: block; }
 .programme-archive[open] .programme-archive-icon::after { transform: rotate(0deg); }
 
 @media (max-width: 720px) {
+  .page-head,
   .programme-head,
   .exh-row { grid-template-columns: minmax(0, 1fr); }
 
@@ -463,77 +478,89 @@ img { max-width: 100%; height: auto; display: block; }
 /* =====================
    GENERIC PAGE CONTENT (subpages)
 ===================== */
+.page-head {
+  margin-bottom: 64px;
+}
+
+.page-head--tight { margin-bottom: 24px; }
+
 .page-title {
-  font-size: clamp(1.6rem, 3.5vw, 2.4rem);
+  font-size: 1.75rem;
   font-weight: 400;
-  letter-spacing: 0.02em;
-  margin: 0 0 32px;
+  letter-spacing: 0.01em;
+  margin: 0;
   line-height: 1.2;
 }
 
 .page-content {
-  max-width: 720px;
-  font-size: 1rem;
-  line-height: 1.75;
+  max-width: 680px;
+  margin: 0;
+  font-size: 1.1rem;
+  line-height: 1.7;
 }
 
 .page-content p { margin: 0 0 1.2em; }
+.page-content p:last-child { margin-bottom: 0; }
 
-.page-content h2 {
-  font-size: 1.2rem;
-  font-weight: 500;
-  letter-spacing: 0.02em;
-  margin-top: 2em;
-  margin-bottom: 0.6em;
-}
-
-/* =====================
-   GALLERY GRID (legacy / visuals page)
-===================== */
-.gallery {
-  display: grid;
-  grid-template-columns: repeat(12, 1fr);
-  gap: 16px;
-}
-
-.card {
-  grid-column: span 4;
-  background: rgba(0, 0, 0, 0.01);
-}
-
-.card-image {
-  aspect-ratio: 4 / 3;
-  border-bottom: 1px solid var(--line);
-  background: linear-gradient(
-    90deg,
-    rgba(0,0,0,0.06),
-    rgba(0,0,0,0.01)
-  );
-}
-
-.card-content { padding: 14px; }
-
-.card-title {
+/* Medarbeidere */
+.team-role {
   margin: 0;
-  font-size: 0.85rem;
-  text-transform: uppercase;
-  letter-spacing: 0.12em;
   color: var(--muted);
 }
 
-.card-meta {
-  margin-top: 6px;
-  font-family: var(--mono);
-  font-size: 0.75rem;
-  color: var(--text);
+.team-person p {
+  max-width: 680px;
+  margin: 0;
+  line-height: 1.7;
 }
 
-@media (max-width: 900px) {
-  .card { grid-column: span 6; }
+@media (max-width: 720px) {
+  .page-head { row-gap: 12px; margin-bottom: 44px; }
+  .page-head--tight { margin-bottom: 20px; }
+  .team-role { margin-bottom: 4px; }
 }
 
-@media (max-width: 520px) {
-  .card { grid-column: span 12; }
+/* =====================
+   VISUALS
+===================== */
+.visuals-group {
+  padding-bottom: 72px;
+}
+
+.visuals-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 20px;
+  padding-top: 16px;
+  border-top: 1px solid var(--text);
+}
+
+.visuals-head p { margin: 0; }
+
+.visuals-title {
+  margin: 0;
+  font-size: 1.5rem;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.visuals-artist { font-size: 1.1rem; }
+
+.visuals-head .exh-row-dates {
+  margin-left: auto;
+  color: var(--muted);
+}
+
+.visuals-group .exh-works,
+.visuals-group > .exh-works-row {
+  margin-top: 24px;
+}
+
+@media (max-width: 720px) {
+  .visuals-group { padding-bottom: 48px; }
+  .visuals-head { flex-direction: column; }
+  .visuals-head .exh-row-dates { margin: 4px 0 0; }
 }
 
 /* =====================
@@ -547,7 +574,7 @@ img { max-width: 100%; height: auto; display: block; }
 }
 
 .footer-inner {
-  max-width: var(--max-width);
+  max-width: calc(var(--max-width) - 2 * var(--gutter));
   margin: 0 auto;
   display: grid;
   grid-template-columns: repeat(3, 1fr);

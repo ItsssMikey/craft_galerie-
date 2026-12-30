@@ -3,7 +3,7 @@
 ===================== */
 const PROGRAMME_2027 = [
   {
-    title: "Silent Language",
+    title: { en: "“Silent Language”", no: "«Silent Language»" },
     artists: [
       { name: "Patrick Huse", medium: { en: "Paintings", no: "Malerier" } }
     ],
@@ -100,8 +100,8 @@ const TRANSLATIONS = {
     "nav.visit": "Visit",
     "nav.contact": "Contact",
 
-    "hero.title": "CRAFT<span class=\"hero-semicolon\">;</span> Gallery for Contemporary Art",
-    "hero.subtitle": "Vinstra, Norway · Established 2026",
+    "hero.title": "<span class=\"hero-name\">CRAFT</span><span class=\"hero-semicolon\">;</span> Gallery for Contemporary Art",
+    "hero.subtitle": "Established 2026",
 
     "programme.label": "Annual Programme",
     "programme.countOne": "exhibition",
@@ -118,6 +118,7 @@ const TRANSLATIONS = {
     "footer.email": "E-mail",
     "footer.tel": "Tel",
     "footer.address": "Visiting address",
+    "footer.city": "2640 Vinstra, Norway",
     "footer.staff": "Staff",
     "footer.role.intendant": "Owner and Intendant",
     "footer.role.admin": "Administrative partner",
@@ -142,6 +143,7 @@ const TRANSLATIONS = {
     "page.team.coop.bio": "Nina Standerholen contributes to the gallery's daily operations and supports the technical realisation of exhibitions.",
 
     "page.visuals.title": "Visuals",
+    "visuals.gallery": "The gallery",
     "page.visuals.intro": "Documentation, installation views and selected works from current and past exhibitions."
   },
 
@@ -154,8 +156,8 @@ const TRANSLATIONS = {
     "nav.visit": "Besøk",
     "nav.contact": "Kontakt",
 
-    "hero.title": "CRAFT<span class=\"hero-semicolon\">;</span> Galleri for samtidskunst",
-    "hero.subtitle": "Vinstra, Norge · Etablert 2026",
+    "hero.title": "<span class=\"hero-name\">CRAFT</span><span class=\"hero-semicolon\">;</span> Galleri for samtidskunst",
+    "hero.subtitle": "Etablert 2026",
 
     "programme.label": "Årsprogram",
     "programme.countOne": "utstilling",
@@ -172,6 +174,7 @@ const TRANSLATIONS = {
     "footer.email": "E-post",
     "footer.tel": "Tlf",
     "footer.address": "Besøksadresse",
+    "footer.city": "2640 Vinstra, Norge",
     "footer.staff": "Medarbeidere",
     "footer.role.intendant": "Eier og intendant",
     "footer.role.admin": "Administrativ partner",
@@ -196,6 +199,7 @@ const TRANSLATIONS = {
     "page.team.coop.bio": "Nina Standerholen bidrar i galleriets daglige drift og støtter den tekniske gjennomføringen av utstillinger.",
 
     "page.visuals.title": "Bilder",
+    "visuals.gallery": "Galleriet",
     "page.visuals.intro": "Dokumentasjon, installasjonsbilder og utvalgte verk fra nåværende og tidligere utstillinger."
   }
 };
@@ -235,6 +239,7 @@ function applyTranslations(lang) {
   });
 
   renderProgrammes(lang);
+  renderVisuals(lang);
 }
 
 function initLangSwitch() {
@@ -278,14 +283,42 @@ function renderWorks(works, artist) {
   let rows = "";
   for (let i = 0; i < works.length; i += 2) {
     const pair = works.slice(i, i + 2).map((w) => renderWork(w, artist)).join("");
-    rows += `<div class="exh-works-row">${pair}</div>`;
+    const single = i + 1 === works.length ? " exh-works-row--single" : "";
+    rows += `<div class="exh-works-row${single}">${pair}</div>`;
   }
   return `<div class="exh-works">${rows}</div>`;
 }
 
+/* Bildesiden: alle utstillinger som har bilder, nyeste år først */
+function renderVisuals(lang) {
+  const list = document.getElementById("visuals-list");
+  if (!list) return;
+
+  const years = Object.keys(PROGRAMMES).sort((a, b) => b - a);
+  list.innerHTML = years
+    .flatMap((year) => PROGRAMMES[year].map((exh) => renderVisualsGroup(exh, year, lang)))
+    .join("");
+}
+
+function renderVisualsGroup(exh, year, lang) {
+  const works = exh.works || (exh.feature ? [exh.feature.image] : []);
+  if (!works.length) return "";
+
+  const artist = exh.artists[0].name;
+  return `
+    <section class="visuals-group">
+      <div class="visuals-head">
+        <h2 class="visuals-title">${exh.title[lang] || exh.title}</h2>
+        <p class="visuals-artist">${artist}</p>
+        <p class="exh-row-dates">${exh.dates[lang]} ${year}</p>
+      </div>
+      ${renderWorks(works, artist)}
+    </section>`;
+}
+
 function renderExhibitionRow(exh, lang) {
   const artist = exh.artists ? exh.artists[0].name : "";
-  let main = `<h3 class="exh-row-title">${exh.title}</h3>`;
+  let main = `<h3 class="exh-row-title">${exh.title[lang] || exh.title}</h3>`;
 
   (exh.artists || []).forEach((a) => {
     const medium = a.medium ? ` <span class="exh-row-medium">${a.medium[lang]}</span>` : "";

@@ -32,26 +32,26 @@
     </header>
 
     <main class="container">
-      <h1 class="page-title" data-i18n="page.visuals.title">Visuals</h1>
-      <p class="page-content" data-i18n="page.visuals.intro" style="margin-bottom: 40px;">
-        Documentation, installation views and selected works.
-      </p>
+      <div class="page-head">
+        <h1 class="page-title" data-i18n="page.visuals.title">Visuals</h1>
+        <p class="page-content" data-i18n="page.visuals.intro">
+          Documentation, installation views and selected works from current and past exhibitions.
+        </p>
+      </div>
 
-      <section class="gallery">
-        <article class="card">
-          <div class="card-image" style="background-image: url('./media/valtyrson-kjellerbilde.jpg'); background-size: cover; background-position: center;"></div>
-          <div class="card-content">
-            <h3 class="card-title">Erling Valtyrson — Kjellerbilde</h3>
-            <div class="card-meta">Mezzotint · 21,5 × 24,5 cm</div>
-          </div>
-        </article>
-        <article class="card">
-          <div class="card-image" style="background-image: url('./media/gallery-interior.jpg'); background-size: cover; background-position: center;"></div>
-          <div class="card-content">
-            <h3 class="card-title">Gallery Interior</h3>
-            <div class="card-meta">Vinstra · 2026</div>
-          </div>
-        </article>
+      <!-- Hentes fra utstillingene i script.js (works / feature) -->
+      <div id="visuals-list"></div>
+
+      <section class="visuals-group">
+        <div class="visuals-head">
+          <h2 class="visuals-title" data-i18n="visuals.gallery">The gallery</h2>
+        </div>
+        <div class="exh-works-row exh-works-row--single">
+          <figure class="exh-work">
+            <img src="./media/gallery-interior.jpg" width="1440" height="1080" alt="CRAFT gallery interior" loading="lazy" />
+            <figcaption>Vinstra, 2026</figcaption>
+          </figure>
+        </div>
       </section>
     </main>
 
@@ -62,10 +62,10 @@
           <p>
             <span data-i18n="footer.email">E-mail</span>:
             <a href="mailto:art.landscape.planning@gmail.com">art.landscape.planning@gmail.com</a><br />
-            <span data-i18n="footer.tel">Tel</span>: +47 911 90 405<br />
+            <span data-i18n="footer.tel">Tel</span>: <a href="tel:+4791190405">+47 911 90 405</a><br />
             <span data-i18n="footer.address">Visiting address</span>:<br />
             Baksidevegen 13<br />
-            2640 Vinstra, Norway
+            <span data-i18n="footer.city">2640 Vinstra, Norway</span>
           </p>
         </div>
         <div class="footer-block">
