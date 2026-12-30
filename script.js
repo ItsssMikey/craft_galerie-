@@ -13,8 +13,8 @@ const PROGRAMME_2027 = [
     },
     opening: {
       time: {
-        en: "Opening Thursday 14 January, 18:00 – 21:00",
-        no: "Utstillingsåpning torsdag 14. januar, kl. 18:00 – 21:00"
+        en: "Exhibition Opening Thursday 14 January, 18:00 – 21:00",
+        no: "Utstillingsåpning torsdag 14. januar, kl. 18:00 – 21:00"
       },
       text: {
         en: "The exhibition will be opened by author and critic Lars Elton, followed by an artist talk with Patrick Huse.",
