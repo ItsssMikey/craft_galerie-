@@ -63,16 +63,26 @@
     <main>
       <!-- HERO -->
       <section class="hero">
-        <div class="hero-image">
-          <img src="./media/gallery-interior.jpg" alt="CRAFT gallery interior" />
-        </div>
-        <div class="hero-content container">
-          <h1 class="hero-title" data-i18n="hero.title">
-            CRAFT<span class="hero-semicolon">;</span> Gallery for Contemporary Art
-          </h1>
-          <p class="hero-subtitle" data-i18n="hero.subtitle">
-            Vinstra, Norway · Established 2026
-          </p>
+        <img class="hero-image" src="./media/gallery-interior.jpg" width="1440" height="1080" alt="CRAFT gallery interior" />
+        <div class="hero-panel" id="visit">
+          <div>
+            <h1 class="hero-title" data-i18n="hero.title">
+              CRAFT<span class="hero-semicolon">;</span> Gallery for Contemporary Art
+            </h1>
+            <p class="hero-subtitle" data-i18n="hero.subtitle">
+              Vinstra, Norway · Established 2026
+            </p>
+          </div>
+          <div class="hero-visit">
+            <h2 class="hero-visit-title" data-i18n="visit.hoursTitle">General opening hours</h2>
+            <p class="hero-hours" data-i18n="visit.hours">Every Saturday 12:00 – 17:00</p>
+            <p data-i18n="visit.period">16 January – 20 March 2027</p>
+            <p data-i18n="visit.note">Otherwise <a href="#contact">by appointment</a></p>
+            <p class="hero-address">
+              Baksidevegen 13, 2640 Vinstra<br />
+              <a href="https://www.google.com/maps/search/?api=1&amp;query=Baksidevegen+13%2C+2640+Vinstra" target="_blank" rel="noopener" data-i18n="visit.map">Show on map</a>
+            </p>
+          </div>
         </div>
       </section>
 
@@ -100,31 +110,9 @@
       </section>
 
       <!-- VISIT / OPENING HOURS -->
-      <section class="visit" id="visit">
-        <div class="container visit-inner">
-          <div>
-            <h2 class="visit-title" data-i18n="visit.hoursTitle">General opening hours</h2>
-            <p class="visit-period" id="visit-period"></p>
-            <dl class="visit-hours" id="visit-hours-slots"></dl>
-          </div>
-          <div>
-            <h2 class="visit-title" data-i18n="visit.label">Visit us</h2>
-            <address class="visit-address">
-              <span data-i18n="visit.name">CRAFT; Gallery for Contemporary Art</span><br />
-              Baksidevegen 13<br />
-              <span data-i18n="visit.city">2640 Vinstra, Norway</span>
-            </address>
-            <ul class="visit-links">
-              <li><a href="https://www.google.com/maps/search/?api=1&amp;query=Baksidevegen+13%2C+2640+Vinstra" target="_blank" rel="noopener" data-i18n="visit.map">Show on map</a></li>
-              <li><a href="tel:+4791190405">+47 911 90 405</a></li>
-              <li><a href="mailto:art.landscape.planning@gmail.com">art.landscape.planning@gmail.com</a></li>
-            </ul>
-          </div>
-        </div>
-      </section>
     </main>
 
-    <footer class="site-footer site-footer--flush" id="contact">
+    <footer class="site-footer" id="contact">
       <div class="footer-inner">
         <div class="footer-block">
           <h4 data-i18n="footer.contact">Contact</h4>

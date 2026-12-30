@@ -1,24 +1,4 @@
 /* =====================
-   VISIT / OPENING HOURS
-===================== */
-const VISIT_INFO = {
-  period: {
-    en: "16 January – 20 March 2027",
-    no: "16. januar – 20. mars 2027"
-  },
-  hours: {
-    en: [
-      { day: "Every Saturday", time: "12:00 – 17:00" },
-      { day: "Other days", time: "By appointment" }
-    ],
-    no: [
-      { day: "Hver lørdag", time: "12:00 – 17:00" },
-      { day: "Ellers", time: "Etter avtale" }
-    ]
-  }
-};
-
-/* =====================
    ANNUAL PROGRAMME DATA
 ===================== */
 const PROGRAMME_2027 = [
@@ -127,12 +107,12 @@ const TRANSLATIONS = {
     "programme.countOne": "exhibition",
     "programme.countMany": "exhibitions",
 
-    "visit.label": "Visit us",
-    "visit.name": "CRAFT; Gallery for Contemporary Art",
     "visit.hoursTitle": "General opening hours",
-    "visit.hoursLink": "See general opening hours",
-    "visit.city": "2640 Vinstra, Norway",
+    "visit.hours": "Every Saturday 12:00 – 17:00",
+    "visit.period": "16 January – 20 March 2027",
+    "visit.note": "Otherwise <a href=\"#contact\">by appointment</a>",
     "visit.map": "Show on map",
+    "visit.hoursLink": "See general opening hours",
 
     "footer.contact": "Contact",
     "footer.email": "E-mail",
@@ -181,12 +161,12 @@ const TRANSLATIONS = {
     "programme.countOne": "utstilling",
     "programme.countMany": "utstillinger",
 
-    "visit.label": "Besøk oss",
-    "visit.name": "CRAFT; galleri for samtidskunst",
     "visit.hoursTitle": "Generelle åpningstider",
-    "visit.hoursLink": "Se generelle åpningstider",
-    "visit.city": "2640 Vinstra, Norge",
+    "visit.hours": "Hver lørdag 12:00 – 17:00",
+    "visit.period": "16. januar – 20. mars 2027",
+    "visit.note": "Ellers <a href=\"#contact\">etter avtale</a>",
     "visit.map": "Vis i kart",
+    "visit.hoursLink": "Se generelle åpningstider",
 
     "footer.contact": "Kontakt",
     "footer.email": "E-post",
@@ -255,7 +235,6 @@ function applyTranslations(lang) {
   });
 
   renderProgrammes(lang);
-  renderVisitSection(lang);
 }
 
 function initLangSwitch() {
@@ -286,7 +265,7 @@ function renderProgrammes(lang) {
 }
 
 function renderWork(work, artist) {
-  const size = work.size ? `, ${work.size}` : "";
+  const size = work.size ? `, ${work.size.replace(/ /g, "&nbsp;")}` : "";
   return `
     <figure class="exh-work" style="--ratio: ${(work.width / work.height).toFixed(3)}">
       <img src="${work.src}" width="${work.width}" height="${work.height}" alt="${artist} — ${work.title}" loading="lazy" />
@@ -331,7 +310,7 @@ function renderExhibitionRow(exh, lang) {
 
   if (exh.visitHours) {
     const dict = TRANSLATIONS[lang] || TRANSLATIONS.en;
-    const hoursHref = document.getElementById("visit-hours-slots") ? "#visit" : "index.html#visit";
+    const hoursHref = document.getElementById("visit") ? "#visit" : "index.html#visit";
     main += `<a class="exh-row-visit-link" href="${hoursHref}">${dict["visit.hoursLink"]} →</a>`;
   }
 
@@ -352,16 +331,6 @@ function renderExhibitionRow(exh, lang) {
       <div class="exh-row-dates">${exh.dates[lang]}</div>
       <div class="exh-row-main">${main}</div>
     </article>`;
-}
-
-function renderVisitSection(lang) {
-  const slotsEl = document.getElementById("visit-hours-slots");
-  if (!slotsEl) return;
-
-  document.getElementById("visit-period").textContent = VISIT_INFO.period[lang];
-  slotsEl.innerHTML = VISIT_INFO.hours[lang]
-    .map((slot) => `<div class="visit-hours-row"><dt>${slot.day}</dt><dd>${slot.time}</dd></div>`)
-    .join("");
 }
 
 /* =====================
