@@ -24,36 +24,9 @@
         "openingHoursSpecification": [
           {
             "@type": "OpeningHoursSpecification",
-            "validFrom": "2026-09-26",
-            "validThrough": "2026-09-26",
-            "opens": "14:00",
-            "closes": "18:00"
-          },
-          {
-            "@type": "OpeningHoursSpecification",
-            "validFrom": "2026-09-27",
-            "validThrough": "2026-09-27",
-            "opens": "13:00",
-            "closes": "17:00"
-          },
-          {
-            "@type": "OpeningHoursSpecification",
-            "validFrom": "2026-10-01",
-            "validThrough": "2026-10-04",
-            "opens": "12:00",
-            "closes": "17:00"
-          },
-          {
-            "@type": "OpeningHoursSpecification",
-            "validFrom": "2026-10-08",
-            "validThrough": "2026-10-11",
-            "opens": "12:00",
-            "closes": "17:00"
-          },
-          {
-            "@type": "OpeningHoursSpecification",
-            "validFrom": "2026-10-15",
-            "validThrough": "2026-10-18",
+            "dayOfWeek": "https://schema.org/Saturday",
+            "validFrom": "2027-01-16",
+            "validThrough": "2027-03-20",
             "opens": "12:00",
             "closes": "17:00"
           }
@@ -132,8 +105,13 @@
 
       <!-- ANNUAL PROGRAMME -->
       <section class="container programme">
-        <div class="section-label" data-i18n="programme.label">Annual Programme 2026</div>
-        <div class="programme-grid" id="programme-grid"></div>
+        <div class="section-label" data-i18n="programme.label2027">Annual Programme 2027</div>
+        <div class="programme-list" data-programme="2027"></div>
+
+        <details class="programme-archive">
+          <summary class="section-label" data-i18n="programme.label2026">Annual Programme 2026</summary>
+          <div class="programme-list" data-programme="2026"></div>
+        </details>
       </section>
 
       <section class="container visit" id="visit">
@@ -151,14 +129,9 @@
             </p>
           </div>
           <div class="visit-hours">
-            <h3 class="visit-hours-heading">
-              <span data-i18n="visit.hoursTitle">Opening hours</span>
-              · <span id="visit-hours-exhibition">Residence 2026</span>
-            </h3>
-            <p class="visit-hours-note" data-i18n="visit.note">
-              The gallery is open during exhibition periods. Current opening times:
-            </p>
+            <h3 class="visit-hours-heading" data-i18n="visit.hoursTitle">General opening hours</h3>
             <div class="visit-hours-slots" id="visit-hours-slots"></div>
+            <p class="visit-hours-note" data-i18n="visit.note">Otherwise by appointment.</p>
           </div>
         </div>
       </section>

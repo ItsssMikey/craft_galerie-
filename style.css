@@ -318,67 +318,107 @@ img { max-width: 100%; height: auto; display: block; }
   padding-top: 20px;
 }
 
-.programme-grid {
+.exh-row {
   display: grid;
-  grid-template-columns: repeat(12, 1fr);
-  gap: 36px 20px;
+  grid-template-columns: 270px minmax(0, 1fr) minmax(0, 1.4fr);
+  gap: 8px 32px;
+  align-items: baseline;
+  padding: 22px 0;
+  border-top: 1px solid var(--line);
 }
 
-.exh-card {
-  grid-column: span 6;
-  border-top: 1px solid var(--line-strong);
-  padding-top: 18px;
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
+.exh-row:last-child {
+  border-bottom: 1px solid var(--line);
 }
 
-.exh-card-visit-link {
-  margin-top: 4px;
-  font-size: 0.85rem;
-  text-decoration: underline;
-  color: var(--text);
-  width: fit-content;
-}
-
-.exh-card-dates {
+.exh-row-dates {
   font-family: var(--mono);
   font-size: 0.75rem;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.04em;
   color: var(--muted);
-  text-transform: uppercase;
 }
 
-.exh-card-title {
+.exh-row-title {
   margin: 0;
   font-size: 1.15rem;
   font-weight: 400;
   letter-spacing: 0.01em;
+  line-height: 1.35;
 }
 
-.exh-card-artist {
-  font-size: 0.9rem;
-  color: var(--text);
+.exh-row-artist {
+  font-size: 0.95rem;
 }
 
-.exh-card-medium {
+.exh-row-medium {
   font-family: var(--mono);
   font-size: 0.75rem;
   color: var(--muted);
   letter-spacing: 0.04em;
 }
 
-.exh-card-artists-list {
-  font-size: 0.85rem;
-  color: var(--muted);
-  line-height: 1.6;
-  columns: 2;
-  column-gap: 20px;
+.exh-row-medium + .exh-row-artist {
+  margin-top: 10px;
 }
 
+.exh-row-names {
+  margin-top: 6px;
+  font-size: 0.85rem;
+  color: var(--muted);
+  line-height: 1.7;
+}
+
+.exh-row-names span {
+  white-space: nowrap;
+}
+
+.exh-row-opening {
+  margin-top: 14px;
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+
+.exh-row-opening strong {
+  font-weight: 500;
+}
+
+.exh-row-visit-link {
+  display: inline-block;
+  margin-top: 12px;
+  font-size: 0.85rem;
+  text-decoration: underline;
+}
+
+/* Tidligere årsprogram: foldet sammen til noen åpner det */
+.programme-archive {
+  margin-top: 40px;
+}
+
+.programme-archive summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 0;
+  padding: 14px 0;
+  cursor: pointer;
+  list-style: none;
+}
+
+.programme-archive summary::-webkit-details-marker { display: none; }
+
+.programme-archive summary::after {
+  content: "+";
+  font-size: 1.25rem;
+  letter-spacing: 0;
+  line-height: 1;
+}
+
+.programme-archive[open] summary::after { content: "–"; }
+
+.programme-archive summary:hover { color: var(--text); }
+
 @media (max-width: 720px) {
-  .exh-card { grid-column: span 12; }
-  .exh-card-artists-list { columns: 1; }
+  .exh-row { grid-template-columns: minmax(0, 1fr); }
 }
 
 /* =====================
@@ -386,6 +426,11 @@ img { max-width: 100%; height: auto; display: block; }
 ===================== */
 .visit {
   padding-top: 20px;
+  scroll-margin-top: 215px; /* høyden på den faste headeren */
+}
+
+@media (max-width: 680px) {
+  .visit { scroll-margin-top: 130px; }
 }
 
 .visit-grid {
@@ -421,7 +466,7 @@ img { max-width: 100%; height: auto; display: block; }
 }
 
 .visit-hours-note {
-  margin: 0 0 16px;
+  margin: 8px 0 0;
   font-size: 0.9rem;
   color: var(--muted);
   line-height: 1.6;
