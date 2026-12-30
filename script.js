@@ -2,12 +2,18 @@
    VISIT / OPENING HOURS
 ===================== */
 const VISIT_INFO = {
-  slots: {
+  period: {
+    en: "16 January – 20 March 2027",
+    no: "16. januar – 20. mars 2027"
+  },
+  hours: {
     en: [
-      { hours: "Every Saturday, 12:00 – 17:00", period: "16 January – 20 March 2027" }
+      { day: "Every Saturday", time: "12:00 – 17:00" },
+      { day: "Other days", time: "By appointment" }
     ],
     no: [
-      { hours: "Hver lørdag kl. 12:00 – 17:00", period: "16. januar – 20. mars 2027" }
+      { day: "Hver lørdag", time: "12:00 – 17:00" },
+      { day: "Ellers", time: "Etter avtale" }
     ]
   }
 };
@@ -37,10 +43,10 @@ const PROGRAMME_2027 = [
     },
     visitHours: true,
     works: [
-      { src: "./media/silent-language-1-landscape-flow.jpg", width: 1210, height: 1080, title: "Landscape Flow" },
-      { src: "./media/silent-language-2-ideal-destination.jpg", width: 1027, height: 1080, title: "Ideal Destination" },
-      { src: "./media/silent-language-3-darkscape-night-grows.jpg", width: 666, height: 1080, title: "DarkScape; Night grows" },
-      { src: "./media/silent-language-4-lichen-series.jpg", width: 1400, height: 829, title: "Lichen series" }
+      { src: "./media/silent-language-1-landscape-flow.jpg", width: 1210, height: 1080, title: "Landscape Flow", size: "160 × 180 cm" },
+      { src: "./media/silent-language-2-ideal-destination.jpg", width: 1027, height: 1080, title: "Ideal Destination", size: "180 × 180 cm" },
+      { src: "./media/silent-language-3-darkscape-night-grows.jpg", width: 666, height: 1080, title: "DarkScape; Night grows", size: "210 × 150 cm" },
+      { src: "./media/silent-language-4-lichen-series.jpg", width: 1400, height: 829, title: "Lichen series", size: "150 × 240 cm" }
     ]
   }
 ];
@@ -123,13 +129,10 @@ const TRANSLATIONS = {
 
     "visit.label": "Visit us",
     "visit.name": "CRAFT; Gallery for Contemporary Art",
-    "visit.hoursTitle": "Opening hours",
-    "visit.openLabel": "Open",
-    "visit.addressLabel": "Address",
-    "visit.contactLabel": "Contact",
-    "visit.note": "Otherwise by appointment",
-    "visit.hoursLink": "Opening hours",
-    "visit.address": "Baksidevegen 13, 2640 Vinstra, Norway",
+    "visit.hoursTitle": "General opening hours",
+    "visit.hoursLink": "See general opening hours",
+    "visit.city": "2640 Vinstra, Norway",
+    "visit.map": "Show on map",
 
     "footer.contact": "Contact",
     "footer.email": "E-mail",
@@ -180,13 +183,10 @@ const TRANSLATIONS = {
 
     "visit.label": "Besøk oss",
     "visit.name": "CRAFT; galleri for samtidskunst",
-    "visit.hoursTitle": "Åpningstider",
-    "visit.openLabel": "Åpent",
-    "visit.addressLabel": "Adresse",
-    "visit.contactLabel": "Kontakt",
-    "visit.note": "Ellers etter avtale",
-    "visit.hoursLink": "Se åpningstider",
-    "visit.address": "Baksidevegen 13, 2640 Vinstra, Norge",
+    "visit.hoursTitle": "Generelle åpningstider",
+    "visit.hoursLink": "Se generelle åpningstider",
+    "visit.city": "2640 Vinstra, Norge",
+    "visit.map": "Vis i kart",
 
     "footer.contact": "Kontakt",
     "footer.email": "E-post",
@@ -358,12 +358,9 @@ function renderVisitSection(lang) {
   const slotsEl = document.getElementById("visit-hours-slots");
   if (!slotsEl) return;
 
-  const slots = VISIT_INFO.slots[lang] || VISIT_INFO.slots.en;
-  slotsEl.innerHTML = slots
-    .map(
-      (slot) =>
-        `<p class="visit-hours-main">${slot.hours}</p><p>${slot.period}</p>`
-    )
+  document.getElementById("visit-period").textContent = VISIT_INFO.period[lang];
+  slotsEl.innerHTML = VISIT_INFO.hours[lang]
+    .map((slot) => `<div class="visit-hours-row"><dt>${slot.day}</dt><dd>${slot.time}</dd></div>`)
     .join("");
 }
 

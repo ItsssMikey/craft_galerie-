@@ -100,38 +100,31 @@
       </section>
 
       <!-- VISIT / OPENING HOURS -->
-      <section class="container visit" id="visit">
-        <h2 class="programme-head">
-          <span class="programme-head-label" data-i18n="visit.label">Visit us</span>
-          <span class="programme-head-year" data-i18n="visit.hoursTitle">Opening hours</span>
-        </h2>
-        <dl class="visit-list">
-          <div class="visit-row">
-            <dt data-i18n="visit.openLabel">Open</dt>
-            <dd>
-              <div id="visit-hours-slots"></div>
-              <p data-i18n="visit.note">Otherwise by appointment</p>
-            </dd>
+      <section class="visit" id="visit">
+        <div class="container visit-inner">
+          <div>
+            <h2 class="visit-title" data-i18n="visit.hoursTitle">General opening hours</h2>
+            <p class="visit-period" id="visit-period"></p>
+            <dl class="visit-hours" id="visit-hours-slots"></dl>
           </div>
-          <div class="visit-row">
-            <dt data-i18n="visit.addressLabel">Address</dt>
-            <dd>
-              <p data-i18n="visit.name">CRAFT; Gallery for Contemporary Art</p>
-              <p data-i18n="visit.address">Baksidevegen 13, 2640 Vinstra, Norway</p>
-            </dd>
+          <div>
+            <h2 class="visit-title" data-i18n="visit.label">Visit us</h2>
+            <address class="visit-address">
+              <span data-i18n="visit.name">CRAFT; Gallery for Contemporary Art</span><br />
+              Baksidevegen 13<br />
+              <span data-i18n="visit.city">2640 Vinstra, Norway</span>
+            </address>
+            <ul class="visit-links">
+              <li><a href="https://www.google.com/maps/search/?api=1&amp;query=Baksidevegen+13%2C+2640+Vinstra" target="_blank" rel="noopener" data-i18n="visit.map">Show on map</a></li>
+              <li><a href="tel:+4791190405">+47 911 90 405</a></li>
+              <li><a href="mailto:art.landscape.planning@gmail.com">art.landscape.planning@gmail.com</a></li>
+            </ul>
           </div>
-          <div class="visit-row">
-            <dt data-i18n="visit.contactLabel">Contact</dt>
-            <dd>
-              <p><a href="tel:+4791190405">+47 911 90 405</a></p>
-              <p><a href="mailto:art.landscape.planning@gmail.com">art.landscape.planning@gmail.com</a></p>
-            </dd>
-          </div>
-        </dl>
+        </div>
       </section>
     </main>
 
-    <footer class="site-footer" id="contact">
+    <footer class="site-footer site-footer--flush" id="contact">
       <div class="footer-inner">
         <div class="footer-block">
           <h4 data-i18n="footer.contact">Contact</h4>
