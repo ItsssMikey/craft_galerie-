@@ -105,11 +105,23 @@
 
       <!-- ANNUAL PROGRAMME -->
       <section class="container programme">
-        <div class="section-label" data-i18n="programme.label2027">Annual Programme 2027</div>
-        <div class="programme-list" data-programme="2027"></div>
+        <h2 class="programme-head">
+          <span class="programme-head-label" data-i18n="programme.label">Annual Programme</span>
+          <span class="programme-head-year">2027</span>
+        </h2>
+        <div class="programme-list programme-list--current" data-programme="2027"></div>
 
         <details class="programme-archive">
-          <summary class="section-label" data-i18n="programme.label2026">Annual Programme 2026</summary>
+          <summary>
+            <h2 class="programme-head">
+              <span class="programme-head-label" data-i18n="programme.label">Annual Programme</span>
+              <span class="programme-head-year">2026</span>
+            </h2>
+            <span class="programme-archive-toggle">
+              <span data-programme-count="2026"></span>
+              <span class="programme-archive-icon" aria-hidden="true"></span>
+            </span>
+          </summary>
           <div class="programme-list" data-programme="2026"></div>
         </details>
       </section>

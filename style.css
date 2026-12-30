@@ -318,107 +318,173 @@ img { max-width: 100%; height: auto; display: block; }
   padding-top: 20px;
 }
 
+/* Venstre kolonne: når. Høyre kolonne: hva. Overskrift og rader deler samme rutenett. */
+.programme-head,
 .exh-row {
   display: grid;
-  grid-template-columns: 270px minmax(0, 1fr) minmax(0, 1.4fr);
-  gap: 8px 32px;
+  grid-template-columns: 270px minmax(0, 1fr);
+  column-gap: 32px;
   align-items: baseline;
-  padding: 22px 0;
-  border-top: 1px solid var(--line);
 }
 
-.exh-row:last-child {
-  border-bottom: 1px solid var(--line);
+.programme-head {
+  margin: 0;
+  padding-bottom: 16px;
+  font-weight: 400;
+}
+
+.programme-head-label {
+  font-size: 0.95rem;
+  color: var(--muted);
+}
+
+.programme-head-year {
+  font-size: clamp(2.75rem, 6vw, 4.5rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1;
+}
+
+.programme-list {
+  border-top: 1px solid var(--text);
+}
+
+.exh-row {
+  padding: 24px 0 28px;
+}
+
+.exh-row + .exh-row {
+  border-top: 1px solid var(--line);
 }
 
 .exh-row-dates {
   font-family: var(--mono);
-  font-size: 0.75rem;
-  letter-spacing: 0.04em;
-  color: var(--muted);
+  font-size: 0.85rem;
 }
 
 .exh-row-title {
-  margin: 0;
-  font-size: 1.15rem;
+  margin: 0 0 6px;
+  font-size: 1.4rem;
   font-weight: 400;
-  letter-spacing: 0.01em;
-  line-height: 1.35;
-}
-
-.exh-row-artist {
-  font-size: 0.95rem;
+  letter-spacing: 0.005em;
+  line-height: 1.25;
 }
 
 .exh-row-medium {
-  font-family: var(--mono);
-  font-size: 0.75rem;
+  margin-left: 10px;
   color: var(--muted);
-  letter-spacing: 0.04em;
-}
-
-.exh-row-medium + .exh-row-artist {
-  margin-top: 10px;
 }
 
 .exh-row-names {
-  margin-top: 6px;
-  font-size: 0.85rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 4px 24px;
+  margin: 16px 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.9rem;
   color: var(--muted);
-  line-height: 1.7;
-}
-
-.exh-row-names span {
-  white-space: nowrap;
 }
 
 .exh-row-opening {
-  margin-top: 14px;
-  font-size: 0.9rem;
-  line-height: 1.6;
+  max-width: 56ch;
+  margin-top: 24px;
 }
 
-.exh-row-opening strong {
-  font-weight: 500;
+.exh-row-opening p { margin: 0; }
+
+.exh-row-opening .exh-row-opening-time {
+  margin-bottom: 4px;
+  font-weight: 600;
 }
 
 .exh-row-visit-link {
   display: inline-block;
-  margin-top: 12px;
-  font-size: 0.85rem;
+  margin-top: 20px;
   text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* Årets program får større titler enn arkivet */
+.programme-list--current .exh-row {
+  padding: 32px 0 40px;
+}
+
+.programme-list--current .exh-row-title {
+  font-size: clamp(1.75rem, 3.5vw, 2.5rem);
+  line-height: 1.15;
 }
 
 /* Tidligere årsprogram: foldet sammen til noen åpner det */
 .programme-archive {
-  margin-top: 40px;
+  margin-top: 48px;
 }
 
 .programme-archive summary {
   display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin: 0;
-  padding: 14px 0;
+  align-items: baseline;
+  gap: 20px;
   cursor: pointer;
   list-style: none;
 }
 
 .programme-archive summary::-webkit-details-marker { display: none; }
 
-.programme-archive summary::after {
-  content: "+";
-  font-size: 1.25rem;
-  letter-spacing: 0;
-  line-height: 1;
+.programme-archive .programme-head { flex: 1; }
+
+.programme-archive .programme-head-year {
+  color: #767676;
+  transition: color 0.2s ease;
 }
 
-.programme-archive[open] summary::after { content: "–"; }
+.programme-archive summary:hover .programme-head-year,
+.programme-archive[open] .programme-head-year {
+  color: var(--text);
+}
 
-.programme-archive summary:hover { color: var(--text); }
+.programme-archive-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 16px;
+  font-size: 0.95rem;
+  color: var(--muted);
+}
+
+.programme-archive-icon {
+  position: relative;
+  width: 18px;
+  height: 18px;
+}
+
+.programme-archive-icon::before,
+.programme-archive-icon::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 50%;
+  width: 100%;
+  height: 1.5px;
+  background: var(--text);
+  transition: transform 0.25s ease;
+}
+
+.programme-archive-icon::after { transform: rotate(90deg); }
+.programme-archive[open] .programme-archive-icon::after { transform: rotate(0deg); }
 
 @media (max-width: 720px) {
+  .programme-head,
   .exh-row { grid-template-columns: minmax(0, 1fr); }
+
+  .programme-head { row-gap: 4px; }
+  .exh-row-dates { margin-bottom: 8px; }
+  .programme-archive summary { align-items: flex-end; }
+  .programme-archive-toggle { padding-bottom: 16px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .programme-archive-icon::before,
+  .programme-archive-icon::after,
+  .programme-archive .programme-head-year { transition: none; }
 }
 
 /* =====================
